@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-12-04)
+
+- The browser kit installs with `npm ci` from a lockfile shipped in `kit/`, so every package carries an integrity hash and npm refuses one that doesn't match.
+- axe-core is pinned directly at 4.14.0, the version the tests run. Before this, `@axe-core/playwright`'s `~4.14.0` range let it float, and since axe-core 4.14.1 came out on 2026-11-16 every run had installed 4.14.1.
+
 ## 1.1.0 (2026-11-12)
 
 - Added a Codex backend with a runner-owned browser, prompt inspection and token reporting. Codex's dollar spend is not measured, so its runs use a wall-clock cap rather than a dollar budget.
