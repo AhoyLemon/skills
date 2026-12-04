@@ -5,7 +5,7 @@ license: MIT for code, CC BY 4.0 for prose. See LICENSE in github.com/AhoyLemon/
 compatibility: Claude Code or Codex, with Node 22.18 or later, git, the GitHub CLI signed in, and Chrome or Edge installed (or Playwright's own Chromium).
 metadata:
   author: Lemon
-  version: 1.1.0
+  version: 1.1.1
 allowed-tools: Read(${CLAUDE_SKILL_DIR}/**) Bash(node ${CLAUDE_SKILL_DIR}/runner.ts *)
 ---
 
@@ -171,6 +171,6 @@ It refuses until the latest pass approved, every check is ticked or turned into 
 - `runner.ts`: the commands above. Everything agent-neutral lives behind it.
 - `briefs/finder.md`, `briefs/fixer.md`, `briefs/certifier.md`, `briefs/dry-run.md`: what each session is told, filled in by the runner.
 - `data/wcag22.json`: the WCAG 2.2 criteria, levels, titles and their exceptions and notes, generated from W3C's data. Levels come from here, never from memory.
-- `kit/`: the browser scripts each run installs into its own scratch folder.
+- `kit/`: the browser scripts each run installs into its own scratch folder, with the `package.json` and `package-lock.json` that `npm ci` installs them from. The lockfile pins every package, axe-core included, to an exact version and an integrity hash.
 - `references/claude-code.md`: how isolation works in Claude Code, why the fixer is a subagent, and the known limits.
 - `CHANGELOG.md`
